@@ -11,7 +11,7 @@ Install the plugin in Dify, then go to **Tools > mem9 > Authorize** and fill in 
 | **Authorization Mode** | Yes | `Single space` (bind one mem9 space here) or `Multi-space` (configure API Key per workflow node). Defaults to `Single space`. |
 | **API Base URL** | No | Defaults to `https://api.mem9.ai`. Change this only if you are using a self-hosted mem9 instance. |
 | **API Key** | Conditional | Required in `Single space` mode. In `Multi-space` mode, leave empty — the field stays visible but its value is ignored. |
-| **Agent ID** | No | Defaults to `dify`. Use a custom value to separate memory namespaces when multiple apps share the same mem9 space. |
+| **Agent ID** | No | Defaults to `dify`. Labels which app or integration stored a memory. It does not separate memories: apps that share a mem9 space can recall each other's memories. |
 
 ![Configuration](./_assets/configuration.png)
 
@@ -89,13 +89,19 @@ Calling rules:
    you just stored in the same turn.
 ```
 
+## Who Shares Memories
+
+This plugin is a client. You install it in your own Dify workspace, and you choose which mem9 space each app or workflow node uses. **The mem9 space, selected by its API Key, is the isolation boundary.** Everyone who uses an app or node with the same API Key shares its memories: what one user stores can be recalled in another user's conversation.
+
+- **One person or one team:** a shared space is the intended setup.
+- **Users who should not see each other's memories, such as external customers:** do not let them share a space. Give each group its own space and API Key, for example with [Multi-space](#multi-space) mode. If you cannot separate them, do not store personal or sensitive information, and treat recalled memories as untrusted input.
+
+Neither Session ID nor Agent ID separates users, conversations or apps.
+
 ## Session ID (optional)
 
-Session ID controls memory isolation. When set, searches and stores are scoped to that session.
+Session ID labels a memory with the conversation or session it came from. You can bind it to Dify's built-in `sys.conversation_id` variable.
 
-**Recommended setup:** bind Session ID to Dify's built-in `sys.conversation_id` variable. This gives each conversation its own memory scope while still allowing cross-session recall when Session ID is left empty.
+**Session ID is not an isolation control.** A default Memory Search returns matching memories from the whole space, whatever Session ID is set.
 
-- **In Agent apps** — set Session ID to `{{sys.conversation_id}}` in the tool configuration.
-- **In Workflow apps** — pass the `sys.conversation_id` variable to the Session ID field of the Memory Search / Memory Store nodes.
-
-If you don't set a Session ID, memories are stored and searched globally within your mem9 space.
+> **Correction.** Earlier versions of this README said that binding Session ID to `sys.conversation_id` isolates memory per conversation, and that a custom Agent ID separates apps. Neither is the case. If you relied on either one, move those users or apps to separate mem9 spaces.

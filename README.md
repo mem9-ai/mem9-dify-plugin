@@ -100,8 +100,8 @@ Neither Session ID nor Agent ID separates users, conversations or apps.
 
 ## Session ID (optional)
 
-Session ID labels a memory with the conversation or session it came from. You can bind it to Dify's built-in `sys.conversation_id` variable.
+Session ID records which conversation or session a memory came from. You can bind it to Dify's built-in `sys.conversation_id` variable.
 
-**Session ID is not an isolation control.** A default Memory Search returns matching memories from the whole space, whatever Session ID is set.
+**Session ID is not an isolation control.** mem9 keeps the stored messages and also extracts facts from them. A default Memory Search with a Session ID leaves out messages from other sessions, but still returns facts extracted from any session in the space. Some searches can therefore look isolated when the space is not.
 
 > **Correction.** Earlier versions of this README said that binding Session ID to `sys.conversation_id` isolates memory per conversation, and that a custom Agent ID separates apps. Neither is the case. If you relied on either one, move those users or apps to separate mem9 spaces.

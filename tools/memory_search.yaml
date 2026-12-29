@@ -99,12 +99,9 @@ parameters:
       zh_Hans: 会话 ID
     human_description:
       en_US: >-
-        Optional label for the conversation a memory came from, such as
-        sys.conversation_id. It does not isolate memories: everyone using the
-        same mem9 space shares them. Use separate spaces to isolate users.
-      zh_Hans: >-
-        可选，用于标记记忆来自哪个对话，例如 sys.conversation_id。它不能隔离记忆：
-        使用同一个 mem9 空间的所有人共享记忆。如需隔离用户，请使用不同的空间。
+        mem9 session scope. Bind to sys.conversation_id for per-conversation
+        memory isolation.
+      zh_Hans: mem9 会话作用域。绑定 sys.conversation_id 以实现按对话隔离记忆。
     form: form
   - name: limit
     type: number

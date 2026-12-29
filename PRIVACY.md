@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-12-29
+Last updated: 2026-04-28
 
 This Privacy Policy describes how the mem9 Dify Plugin handles information when it is used in Dify.
 
@@ -26,7 +26,7 @@ The plugin may process and transmit the following information:
    - Queries are sent to mem9 to retrieve relevant stored memories.
 
 3. Session identifiers
-   - Optional `session_id` values, such as a Dify conversation ID, may be sent to mem9 to label memories with the conversation or session they came from. They do not isolate memories.
+   - Optional `session_id` values, such as a Dify conversation ID, may be sent to mem9 to scope memories by conversation or session.
    - These identifiers are indirect identifiers and should not be controlled by the language model.
 
 4. Agent identifiers
@@ -45,7 +45,7 @@ The plugin uses the transmitted information only to provide mem9 memory function
 
 - `memory_store` sends text to mem9 smart ingest so mem9 can extract, reconcile, embed, and store useful long-term memory.
 - `memory_search` sends a query to mem9 so mem9 can retrieve relevant memories and return a concise ranked result list.
-- `session_id` and `mem9_agent_id` are used to label and organize memories. They do not restrict who can recall them.
+- `session_id` and `mem9_agent_id` are used to scope, organize, and retrieve memories.
 - API Key(s) — the provider-level `mem9_api_key` and, in Multi-space mode, any per-node `api_key` parameter — are used for authentication and tenant identification.
 
 ## Hosted mem9 Service
@@ -83,7 +83,7 @@ Users and Dify workspace administrators are responsible for:
 - In Multi-space Authorization Mode, providing per-node API Keys via Dify workspace environment variables when possible, rather than pasting plain-text keys into workflow nodes.
 - Deciding when Dify agents or workflows call `memory_store`.
 - Avoiding storage of sensitive information that should not become long-term memory.
-- Deciding who shares a mem9 space. Everyone who uses an app or workflow node with the same API Key can recall the memories stored in that space. Use separate spaces for users who should not see each other's memories; `session_id` and `mem9_agent_id` do not isolate them.
+- Configuring `session_id` appropriately, for example by binding it to Dify's conversation ID for per-conversation isolation.
 - Managing access control, retention, and compliance policies for their mem9 workspace or self-hosted deployment.
 
 ## Contact
